@@ -6,3 +6,36 @@
     }
   }
 }
+
+
+If these are generated classes and you cannot modify them, register Jackson 3's Jakarta XML Bind module.
+
+
+Maven dependency:
+
+```xml
+<dependency>
+    <groupId>tools.jackson.module</groupId>
+    <artifactId>jackson-module-jakarta-xmlbind-annotations</artifactId>
+</dependency>
+```
+
+
+Register it:
+
+```java
+JsonMapper mapper = JsonMapper.builder()
+    .addModule(new JakartaXmlBindAnnotationModule())
+    .build();
+```
+
+
+Imports:
+
+```java
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.module.jakarta.xmlbind.JakartaXmlBindAnnotationModule;
+```
+
+
+This allows Jackson to recognize JAXB annotations such as @XmlElement(name = "...Response").
